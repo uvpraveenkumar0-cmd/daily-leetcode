@@ -65,31 +65,25 @@
 //     }
 // }
 
-class Solution {
-    // Cumulative days before each month (0-indexed: index 0 = Jan, index 1 = Feb, etc.)
-    private static final int[] PREFIX_DAYS = {
-        0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334
-    };
 
+ class Solution {
     public int dayOfYear(String date) {
-        // Parse year, month, and day directly via ASCII math (avoids substring object allocations)
-        int year = (date.charAt(0) - '0') * 1000
-                 + (date.charAt(1) - '0') * 100
-                 + (date.charAt(2) - '0') * 10
-                 + (date.charAt(3) - '0');
-
-        int month = (date.charAt(5) - '0') * 10 + (date.charAt(6) - '0');
-        int day   = (date.charAt(8) - '0') * 10 + (date.charAt(9) - '0');
-
-        int totalDays = PREFIX_DAYS[month - 1] + day;
-
-        // Add 1 leap day if month is after February and year is a leap year
-        if (month > 2 && ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0))) {
-            totalDays++;
+        int year = Integer.parseInt(date.substring(0, 4));
+        int month = Integer.parseInt(date.substring(5, 7));
+        int day = Integer.parseInt(date.substring(8, 10));
+        
+        int[] days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+        
+        if (month > 2 && ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)) {
+            days[1] = 29;
         }
-
-        return totalDays;
+        
+        int result = 0;
+        for (int i = 0; i < month - 1; i++) {
+            result += days[i];
+        }
+        
+        return result + day;
     }
 }
-
 
