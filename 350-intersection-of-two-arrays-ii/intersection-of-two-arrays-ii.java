@@ -23,32 +23,56 @@
 //        return Arrays.copyOf(arr,count);
 //     }
 // }
-class Solution
- {
-    public int[] intersect(int[] nums1, int[] nums2) 
-    {
-        Arrays.sort(nums1);
-        Arrays.sort(nums2);
+// class Solution
+//  {
+//     public int[] intersect(int[] nums1, int[] nums2) 
+//     {
+//         Arrays.sort(nums1);
+//         Arrays.sort(nums2);
 
-        int left = 0, right = 0, count = 0;
-        int[] res = new int[Math.min(nums1.length, nums2.length)];
+//         int left = 0, right = 0, count = 0;
+//         int[] res = new int[Math.min(nums1.length, nums2.length)];
 
-        while (left < nums1.length && right < nums2.length)
-        {
-            if (nums1[left] == nums2[right]) 
-            {
-                res[count++] = nums1[left];
-                left++;
-                right++;
-            } else if 
-            (nums1[left] < nums2[right]) {
-                left++;
-            } else
-             {
-                right++;
+//         while (left < nums1.length && right < nums2.length)
+//         {
+//             if (nums1[left] == nums2[right]) 
+//             {
+//                 res[count++] = nums1[left];
+//                 left++;
+//                 right++;
+//             } else if 
+//             (nums1[left] < nums2[right]) {
+//                 left++;
+//             } else
+//              {
+//                 right++;
+//             }
+//         }
+
+//         return Arrays.copyOf(res, count);
+//     }
+// }
+
+class Solution {
+    public int[] intersect(int[] nums1, int[] nums2) {
+        int[] freq = new int[1001];
+
+        for (int num : nums1){
+            freq[num]++;
+        }
+
+        int[] temp = new int[Math.min(nums1.length, nums2.length)];
+        int count = 0;
+
+        for (int num : nums2){
+            if (freq[num] > 0){
+                temp[count] = num;
+                count++;
+                freq[num]--;
             }
         }
 
-        return Arrays.copyOf(res, count);
+        int[] result = Arrays.copyOf(temp, count);
+        return result;
     }
 }
