@@ -1,0 +1,40 @@
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        int[] result = {-1, -1};
+        if (nums == null || nums.length == 0) {
+            return result;
+        }
+
+        result[0] = findBound(nums, target, true);
+        if (result[0] != -1) {
+            result[1] = findBound(nums, target, false);
+        }
+
+        return result;
+    }
+
+    private int findBound(int[] nums, int target, boolean isFirst) {
+        int low = 0;
+        int high = nums.length - 1;
+        int bound = -1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            if (nums[mid] < target) {
+                low = mid + 1;
+            } else if (nums[mid] > target) {
+                high = mid - 1;
+            } else {
+                bound = mid;
+                if (isFirst) {
+                    high = mid - 1; // Keep searching left half for first occurrence
+                } else {
+                    low = mid + 1;  // Keep searching right half for last occurrence
+                }
+            }
+        }
+
+        return bound;
+    }
+}
