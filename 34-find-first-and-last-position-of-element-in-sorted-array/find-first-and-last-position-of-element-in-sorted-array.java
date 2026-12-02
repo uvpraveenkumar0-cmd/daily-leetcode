@@ -13,23 +13,31 @@ class Solution {
         return result;
     }
 
-    private int findBound(int[] nums, int target, boolean isFirst) {
+    private int findBound(int[] nums, int target, boolean isFirst) 
+    {
         int low = 0;
         int high = nums.length - 1;
         int bound = -1;
 
-        while (low <= high) {
+        while (low <= high)
+         {
             int mid = low + (high - low) / 2;
 
-            if (nums[mid] < target) {
+            if (nums[mid] < target)
+             {
                 low = mid + 1;
-            } else if (nums[mid] > target) {
+            } 
+            else if (nums[mid] > target) 
+            {
                 high = mid - 1;
-            } else {
+            } else
+             {
                 bound = mid;
-                if (isFirst) {
+                if (isFirst)
+                 {
                     high = mid - 1; // Keep searching left half for first occurrence
-                } else {
+                } else
+                 {
                     low = mid + 1;  // Keep searching right half for last occurrence
                 }
             }
