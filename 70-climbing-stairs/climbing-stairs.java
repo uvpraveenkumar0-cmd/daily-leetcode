@@ -15,3 +15,15 @@ class Solution {
         return current;
     }
 }
+
+
+//using recursion TLE ocucuuring at n=43 wit put memoizationn O(2**n) tc
+// class Solution {
+//     public int climbStairs(int n) {
+//         // Base cases
+//         if (n <= 3) {
+//             return n;
+//         }
+//         return climbStairs(n - 1) + climbStairs(n - 2);
+//     }
+// }
