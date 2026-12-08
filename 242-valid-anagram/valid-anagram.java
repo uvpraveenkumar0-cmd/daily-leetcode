@@ -1,31 +1,46 @@
-// class Solution
-//  {
-//     public boolean isAnagram(String s, String t)
-//      {
-//         int a =s.length();
-//         int b= t.length();
-//         if(a!=b)
-//         {
-//            return false;
-//         }
-        
-      
-//     }
-// }
-// import java.util.Arrays;
-
-class Solution {
-    public boolean isAnagram(String s, String t) {
-        if (s.length() != t.length()) {
+class Solution
+ {
+    public boolean isAnagram(String s, String t)
+     {
+        if (s.length() != t.length()) 
+        {
             return false;
         }
+         int[] freq = new int[26];
+        for(int i=0;i<s.length();i++)
+        {
+           freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+        for(int count:freq)
+        {
+            if(count!=0)
+            {
+                return false;
+            }
 
-        char[] sArr = s.toCharArray();
-        char[] tArr = t.toCharArray();
+        }
+        return true;
 
-        Arrays.sort(sArr);
-        Arrays.sort(tArr);
 
-        return Arrays.equals(sArr, tArr);
     }
 }
+        
+    
+//SORTING(nlogn)
+
+// class Solution {
+//     public boolean isAnagram(String s, String t) {
+//         if (s.length() != t.length()) {
+//             return false;
+//         }
+
+//         char[] sArr = s.toCharArray();
+//         char[] tArr = t.toCharArray();
+
+//         Arrays.sort(sArr);
+//         Arrays.sort(tArr);
+
+//         return Arrays.equals(sArr, tArr);
+//     }
+// }
