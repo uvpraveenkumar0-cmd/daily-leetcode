@@ -4,14 +4,13 @@ class Solution {
         int right = s.length - 1;
 
         while (left < right) {
-            // Swap elements at left and right
+           
             char temp = s[left];
             s[left] = s[right];
             s[right] = temp;
-
-            // Move pointers toward the center
             left++;
             right--;
         }
+    
     }
 }
