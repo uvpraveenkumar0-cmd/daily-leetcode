@@ -19,20 +19,40 @@
 // }
 
 // optimization using the hashset 
+// class Solution {
+//     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+//        Set<Integer> setBulb = new HashSet<>();
+//        for(int bulb :bulbs)
+//     {
+//         if(!setBulb.add(bulb))
+//         {
+//             setBulb.remove(bulb);
+//         }
+
+//     }
+//       ArrayList<Integer> List= new ArrayList<>(setBulb); // pasaing set 
+//       Collections.sort(List);
+//       return List;
+    
+//     }
+// }
+
+
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-       Set<Integer> setBulb = new HashSet<>();
-       for(int bulb :bulbs)
-    {
-        if(!setBulb.add(bulb))
-        {
-            setBulb.remove(bulb);
+        boolean[] isOn = new boolean[101]; // tracks bulbs 1 to 100
+
+        for (int bulb : bulbs) {
+            isOn[bulb] = !isOn[bulb]; // toggle on/off in O(1)
         }
 
-    }
-      ArrayList<Integer> List= new ArrayList<>(setBulb); // pasaing set 
-      Collections.sort(List);
-      return List;
-    
+        List<Integer> result = new ArrayList<>();
+        for (int i = 1; i <= 100; i++) {
+            if (isOn[i]) {
+                result.add(i); // naturally sorted
+            }
+        }
+
+        return result;
     }
 }
